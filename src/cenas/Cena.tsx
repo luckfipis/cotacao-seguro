@@ -30,7 +30,13 @@ export function Cena({ seguro, rascunho, acesos, destaque, decorativa }: Props) 
     : { role: 'img', 'aria-label': descricao }
 
   return (
-    <svg className={`cena cena-${seguro.id}`} viewBox={AREA[seguro.id]} {...acessibilidade}>
+    <svg
+      className={`cena cena-${seguro.id}`}
+      viewBox={AREA[seguro.id]}
+      // Na rua, todos encostam no chão, seja qual for a largura da tela.
+      preserveAspectRatio={decorativa ? 'xMidYMax meet' : undefined}
+      {...acessibilidade}
+    >
       <LuzesDaCena value={{ acesos, destaque }}>
         {seguro.id === 'casa' && <CenaCasa apartamento={rascunho.tipo === 'apartamento'} />}
         {seguro.id === 'carro' && <CenaCarro />}
