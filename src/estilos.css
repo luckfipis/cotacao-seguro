@@ -1,0 +1,259 @@
+:root {
+  --noite: #0d3233;
+  --apagado: #24504f;
+  --apagado-movel: #3d6d6a;
+  --luz: #ffc857;
+  --coral: #c2402d;
+  --texto: #12292a;
+  --texto-leve: #4b6262;
+  --borda: #6f8684;
+  --linha: #b9c9c7;
+  --escolhido: #e8f0ef;
+  --titulo: 'Bricolage Grotesque Variable', sans-serif;
+  color: var(--texto);
+  background: #fff;
+  font: 1.0625rem/1.5 'Hanken Grotesk Variable', sans-serif;
+  /* A barra fixa não cobre o campo em foco. */
+  scroll-padding-bottom: 8rem;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p, ul, ol, dl, dd, fieldset { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+fieldset { min-width: 0; padding: 0; border: 0; }
+button, input { font: inherit; color: inherit; }
+button, label { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+h1:focus, h2:focus { outline: none; }
+
+.pagina { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); }
+
+/* Desenhos. A parte muda de cor por estas variáveis. */
+.marca { justify-self: start; color: var(--luz); font: 700 1.5rem/1 var(--titulo); text-decoration: none; }
+.cena { --neutro: #1a4443; --sombra: #071f20; }
+.neutro { fill: var(--neutro); }
+.neutro-claro { fill: var(--apagado); }
+.sombra { fill: var(--sombra); }
+.parte {
+  --cor-base: var(--apagado);
+  --cor-detalhe: var(--apagado-movel);
+  --cor-nome: #cfe0de;
+  --cor-nome-fora: #cfe0de;
+}
+.parte.acesa, .sem-cotacao:is(:hover, :focus-visible) .parte {
+  --cor-base: var(--luz);
+  --cor-detalhe: #7c4c06;
+  --cor-nome: #3b2300;
+  --cor-nome-fora: var(--luz);
+}
+.base, .vazado { fill: var(--cor-base); transition: fill 0.45s; }
+.detalhe { fill: var(--cor-detalhe); transition: fill 0.45s; }
+.parte text { fill: var(--cor-nome); font-size: 16px; font-weight: 600; transition: fill 0.45s; }
+.parte text.fora { fill: var(--cor-nome-fora); }
+.cena-carro text { font-size: 19px; }
+.destaque .base { stroke: #fff; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+
+/* Página inicial */
+.inicio {
+  display: grid;
+  align-content: start;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 2rem max(1.25rem, calc((100% - 76rem) / 2)) 1.5rem;
+  background: var(--noite);
+  color: #fff;
+}
+.inicio h1 { max-width: 20ch; margin-top: 2.5rem; }
+.inicio .intro, .inicio footer { color: #cfe0de; }
+.inicio .intro strong { color: var(--luz); }
+.inicio :focus-visible { outline-color: var(--luz); }
+.rua { display: grid; grid-template-columns: 1fr 1.25fr 1fr; margin-top: 0.5rem; }
+.rua a { display: block; border-radius: 6px; color: inherit; text-decoration: none; }
+.rua .cena { display: block; width: 100%; height: 23rem; border-bottom: 6px solid #071f20; }
+.rua-texto { display: block; padding: 1rem 1.5rem 1.25rem; text-align: center; }
+.rua-texto strong { display: block; font: 700 1.7rem/1.2 var(--titulo); }
+.rua-texto span { color: #cfe0de; }
+.rua a:hover strong { color: var(--luz); }
+
+/* Etapas de um seguro */
+.lado-cena {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  height: 100dvh;
+  padding: 2rem 2.5rem;
+  background: var(--noite);
+  color: #fff;
+}
+.lado-cena :focus-visible { outline-color: var(--luz); }
+.lado-cena .cena { align-self: center; width: 100%; height: 100%; min-height: 0; max-height: 40rem; }
+.legenda { color: #cfe0de; text-align: center; }
+
+/* Conteúdo */
+main { width: 100%; max-width: 42rem; margin: 0 auto; padding: 2rem 2.5rem 1.5rem; }
+.etapas { display: flex; gap: 0.5rem; margin-bottom: 2.25rem; }
+.etapas li { flex: 1; }
+.etapas a, .etapas span {
+  display: block;
+  padding: 0.5rem 0 0.35rem;
+  border-top: 4px solid var(--linha);
+  color: var(--texto-leve);
+  text-decoration: none;
+}
+.etapas a:hover { border-color: var(--texto-leve); color: var(--texto); }
+.etapas [aria-current] { border-color: var(--noite); color: var(--texto); font-weight: 700; }
+
+h1 {
+  font: 700 clamp(2rem, 4vw, 2.75rem) / 1.05 var(--titulo);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h2 { font: 700 1.6rem/1.1 var(--titulo); }
+.intro { margin: 0.6rem 0 1.75rem; color: var(--texto-leve); }
+.ajuda { color: var(--texto-leve); font-size: 1rem; }
+legend, .campo > label { display: block; padding: 0; font-weight: 700; }
+fieldset + fieldset { margin-top: 2rem; }
+
+.campo, fieldset.campo { margin: 0 0 1.5rem; }
+.campo > input {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  height: 3.1rem;
+  margin-top: 0.4rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: #fff;
+}
+.campo > input[aria-invalid] { border: 2px solid var(--coral); }
+.erro { margin-top: 0.4rem; color: var(--coral); font-weight: 600; }
+
+.opcoes, .situacoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+.opcoes .opcao { flex: 1 1 9rem; max-width: 15rem; }
+.opcao, .nivel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+.opcao:hover, .nivel:hover { background: #f3f7f6; }
+.opcao:has(:checked), .nivel:has(:checked) {
+  border-color: var(--noite);
+  background: var(--escolhido);
+  box-shadow: inset 0 0 0 1px var(--noite);
+}
+input[type='radio'], input[type='checkbox'] {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--noite);
+}
+
+/* Proteções */
+.cobertura { display: flex; gap: 0.9rem; padding: 1.1rem 0; border-bottom: 1px solid var(--linha); }
+.cobertura input { margin-top: 0.2rem; }
+.cobertura label { font-size: 1.15rem; font-weight: 700; }
+.inclusa { color: var(--texto-leve); font-size: 1rem; font-weight: 400; }
+.nao-cobre { color: var(--texto-leve); }
+.exemplo { margin-top: 0.4rem; }
+.cobertura:not(:has(:checked)) .exemplo strong { color: var(--coral); }
+
+.niveis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 0.75rem; }
+.nivel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  gap: 0.35rem 0.6rem;
+  padding: 0.9rem;
+  line-height: 1.35;
+}
+.nivel span { grid-column: 1 / -1; }
+.preco-do-nivel { font-weight: 700; }
+
+/* Resultado */
+.simulador { padding-top: 1.5rem; border-top: 1px solid var(--linha); }
+.simulador legend { margin-top: 0.5rem; color: var(--texto-leve); font-weight: 400; }
+.regua { display: block; margin: 1.5rem 0 1rem; }
+.regua strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.regua input { display: block; width: 100%; height: 2rem; margin: 0.25rem 0 0; accent-color: var(--noite); }
+.divisao-barra { display: flex; gap: 2px; height: 2.25rem; }
+.divisao-barra span { flex-basis: 0; min-width: 4px; }
+.parte-seguro, .do-seguro::before { background: var(--luz); }
+.parte-voce, .de-voce::before { background: var(--coral); }
+.divisao dl { display: flex; justify-content: space-between; margin: 0.6rem 0 0.75rem; }
+.divisao dl div:last-child { text-align: right; }
+.divisao dt::before {
+  content: '';
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.4rem;
+}
+.divisao dd { font: 700 1.7rem/1.2 var(--titulo); font-variant-numeric: tabular-nums; }
+.divisao .secundario { margin-top: 0.75rem; }
+
+/* Botões */
+.barra {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--linha);
+  background: #fff;
+}
+/* No resultado, a barra não pode cobrir os valores. */
+.barra.solta { position: static; }
+.preco { margin-right: auto; }
+.preco strong { font: 700 1.6rem/1 var(--titulo); font-variant-numeric: tabular-nums; }
+.principal, .secundario {
+  min-height: 3rem;
+  padding: 0.5rem 1.3rem;
+  border: 2px solid var(--noite);
+  border-radius: 6px;
+  font-weight: 700;
+}
+a.secundario { display: inline-grid; place-items: center; color: inherit; text-decoration: none; }
+.principal { background: var(--noite); color: #fff; }
+.principal:hover { background: #1a4a4a; }
+.secundario { background: transparent; }
+.secundario:hover { background: var(--escolhido); }
+
+footer { margin-top: 1rem; color: var(--texto-leve); font-size: 0.95rem; }
+
+@media (max-width: 56rem) {
+  .pagina { grid-template-columns: minmax(0, 1fr); }
+  .lado-cena { position: static; height: auto; gap: 0.5rem; padding: 1rem 1.25rem; }
+  .lado-cena .cena { height: 17rem; }
+  main { padding: 1.25rem 1.25rem 1rem; }
+  .etapas { margin-bottom: 1.5rem; }
+}
+
+@media (max-width: 46rem) {
+  .inicio h1 { margin-top: 1.5rem; }
+  .rua { grid-template-columns: 1fr; gap: 1.25rem; }
+  .rua a { display: grid; grid-template-columns: 11rem 1fr; align-items: center; }
+  .rua .cena { height: 10.5rem; border: 0; }
+  .rua-texto { padding: 0 0 0 1rem; text-align: left; }
+}
+
+@media (max-width: 34rem) {
+  .niveis { grid-template-columns: 1fr; }
+  .barra .principal, .barra .secundario { flex: 1; }
+  .preco { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
